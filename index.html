@@ -62,7 +62,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:10px 8p
 ul.src{padding-inline-start:20px;overflow-wrap:anywhere}
 @media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.plate{grid-template-columns:minmax(0,1fr)}.six{gap:8px}.six>div{padding:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:7em minmax(0,1fr)}.stack td::before{content:attr(data-l);color:var(--soft);font-size:14px}}
-#phb{margin-bottom:16px}#phb button{width:100%;min-height:52px;font-size:18px;margin-bottom:4px}
+#phb{margin-bottom:16px}#phb{display:grid;grid-template-columns:1fr 1fr;gap:8px}#phb button{min-height:52px;font-size:17px}#ph .vw canvas{display:block;width:auto;height:auto;max-width:100%;max-height:300px;margin:0 auto 10px;border-radius:8px}
 #ph{border:2px solid var(--ink);border-radius:12px;padding:12px;margin-bottom:16px}#ph .hd{display:flex;gap:12px;align-items:flex-start}#ph canvas{width:96px;height:96px;border-radius:8px;flex:none}#ph fieldset{border:0;padding:0;margin:10px 0 0}#ph legend{font-weight:700;padding:0;margin-bottom:4px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{padding:0 12px;font-size:15px}.seg [aria-pressed=true]{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
 .alt{grid-column:2/5;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.alt button{font-size:14px;padding:0 10px}
@@ -82,7 +82,7 @@ ul.src{padding-inline-start:20px;overflow-wrap:anywhere}
 
 <div class="two">
 <div class="pad">
-<div id="phb" hidden><button class="go" id="pick" data-en="Take or choose a meal photo">拍攝或選擇餐點相片</button><input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden><p class="s" data-en="Claude reads the photo with your account and usage. The photo is not saved in this log.">由 Claude 分析相片，使用你的帳戶用量。相片不會存入記錄。</p></div>
+<div id="phb"><button class="go" id="snap" data-en="Take a photo">拍攝餐點</button><button id="pick" data-en="Upload a photo">上傳相片</button><input type="file" id="cam" accept="image/*" capture="environment" hidden><input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden></div>
 <div id="ph" hidden></div>
 <label for="txt" data-en="What did you eat, and how much?">吃了什麼？份量多少？</label>
 <textarea id="txt" spellcheck="false"></textarea>
@@ -164,6 +164,7 @@ ul.src{padding-inline-start:20px;overflow-wrap:anywhere}
 <script src="meals.js"></script>
 <script src="compare.js"></script>
 <script src="config.js"></script>
+<script src="prompt.js"></script>
 <script src="drive.js"></script>
 <script src="app.js"></script>
 </body></html>

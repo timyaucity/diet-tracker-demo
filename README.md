@@ -8,7 +8,7 @@ A bilingual food diary prototype (Traditional Chinese by default). Type a meal a
 
 - 不用登入，也不用安裝。No account or installation needed.
 - 記錄只存在你的瀏覽器。Records stay in your own browser. See [privacy.html](privacy.html).
-- 相片分析在此版本沒有開放。Photo reading is not available in this version.
+- 可拍攝或上傳相片作輸入參考，相片不會上傳；AI 分析尚未開放。You can take or choose a photo to look at while you type. It is not uploaded; AI photo reading is not available yet.
 - 數值為估算，並非醫療建議。Figures are estimates, not medical advice.
 
 ## Google Drive backup

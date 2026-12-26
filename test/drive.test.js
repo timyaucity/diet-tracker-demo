@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),path=require('path'),url=require('url').p
 (async()=>{const b=await chromium.launch(),errs=[],T=setTimeout(()=>{console.log('TIMEOUT');process.exit(1)},55000);let file=null,creates=0,fail=0,bad=[];
 const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
 const dev=async(id='test.apps.googleusercontent.com')=>{const c=await b.newContext({viewport:{width:360,height:800}});
-  await c.route('**/config.js',r=>r.fulfill({contentType:'text/javascript',body:`const GOOGLE_CLIENT_ID='${id}';`}));
+  await c.route('**/config.js',r=>r.fulfill({contentType:'text/javascript',body:`const GOOGLE_CLIENT_ID='${id}',AI_URL='';`}));
   await c.route('https://accounts.google.com/**',r=>r.fulfill({contentType:'text/javascript',body:`window.gsi={grant:true,exp:3600,revoked:0};window.google={accounts:{oauth2:{initTokenClient:o=>({requestAccessToken:()=>setTimeout(()=>gsi.grant?o.callback({access_token:'T',expires_in:gsi.exp}):o.error_callback({type:'popup_closed'}),20)}),hasGrantedAllScopes:()=>true,revoke:()=>gsi.revoked++}}}`}));
   await c.route('https://www.googleapis.com/**',async r=>{const q=r.request(),u=q.url(),m=q.method(),h={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'};if(m==='OPTIONS')return r.fulfill({status:204,headers:h});if(q.headers().authorization!=='Bearer T')bad.push(u);const j=x=>r.fulfill({status:200,headers:h,contentType:'application/json',body:typeof x==='string'?x:JSON.stringify(x)});
     if(fail)return r.fulfill({status:fail,headers:h,body:'{}'});if(m==='GET')return u.includes('alt=media')?j(file):j({files:file?[{id:'F'}]:[]});

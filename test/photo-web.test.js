@@ -1,0 +1,19 @@
+// Photo buttons outside claude.ai: reference only, then with a stand-in photo server
+const {chromium}=require('playwright'),path=require('path'),{make}=require('./sample-photo'),url=require('url').pathToFileURL(path.join(__dirname,'..','index.html')).href;
+(async()=>{const b=await chromium.launch(),errs=[],T=setTimeout(()=>{console.log('TIMEOUT');process.exit(1)},55000),ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
+const open=async(ai,srv)=>{const c=await b.newContext({viewport:{width:360,height:800}}),out=[];await c.route('**/config.js',r=>r.fulfill({contentType:'text/javascript',body:`const GOOGLE_CLIENT_ID='',AI_URL='${ai?'https://ai.example':''}';`}));
+ await c.route('https://ai.example/**',async r=>{const q=r.request();out.push(q.method()+' '+new URL(q.url()).pathname);const H={'access-control-allow-origin':'*'};if(q.url().endsWith('/status'))return r.fulfill({headers:H,json:{ai:srv.on}});srv.size=q.postDataBuffer()?.length;return r.fulfill({status:srv.code||200,headers:H,json:srv.reply||{}})});
+ const p=await c.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>errs.push(e.message));p.on('request',q=>{if(q.method()==='POST')out.push('POST')});await p.goto(url);await p.waitForTimeout(400);p.out=out;return p};
+let p=await open(false);const f={name:'m.jpg',mimeType:'image/jpeg',buffer:await make(p)},vis=s=>p.locator(s).isVisible();
+ok('both buttons shown',await vis('#snap')&&await vis('#pick'));ok('camera input opens the camera',await p.getAttribute('#cam','capture')==='environment');
+await p.setInputFiles('#cam',f);await p.waitForSelector('#ph canvas');ok('photo shown, no AI button',!await vis('#phr'));ok('example text cleared',await p.inputValue('#txt')==='');
+await p.fill('#txt','一個蘋果');await p.waitForTimeout(300);ok('photo stays while typing',await vis('#ph canvas'));await p.locator('#phb').scrollIntoViewIfNeeded();await p.screenshot({path:'/tmp/ph-web.png'});
+await p.click('#save');await p.waitForTimeout(200);ok('photo cleared after saving, not stored',!await vis('#ph')&&!/data:|blob:/.test(await p.evaluate(()=>JSON.stringify(localStorage))));ok('nothing uploaded',!p.out.length);
+await p.setInputFiles('#photo',f);await p.waitForSelector('#phx');await p.click('#phx');ok('remove photo',!await vis('#ph'));
+await p.setInputFiles('#photo',{name:'x.jpg',mimeType:'image/jpeg',buffer:Buffer.from('nope')});await p.waitForTimeout(300);ok('bad file explained',/無法讀取/.test(await p.textContent('#note')));
+const srv={on:false};p=await open(true,srv);await p.setInputFiles('#photo',f);await p.waitForSelector('#phx');ok('Hong Kong: no AI button',!await vis('#phr'));
+srv.on=true;srv.reply={dish:{zh:'飯<img src=x>',en:'Rice'},share:1,items:[{id:'wrice',grams:200},{id:'soys',grams:10}]};p=await open(true,srv);await p.setInputFiles('#photo',f);await p.waitForSelector('#phr');ok('nothing sent before asking',!p.out.includes('POST /read'));await p.screenshot({path:'/tmp/ph-ai.png'});
+await p.click('#phr');await p.waitForSelector('#ph fieldset');ok('AI result fills the form',await p.locator('.it').count()===2&&srv.size<600000&&!await p.locator('#ph img').count());
+for(const[c,t]of[[429,/次數已用完/],[502,/未能分析/],[403,/沒有開放/]]){srv.code=c;await p.setInputFiles('#photo',f);await p.waitForSelector('#phr');await p.click('#phr');await p.waitForFunction(()=>document.getElementById('note').textContent.length>5);await p.waitForTimeout(150);ok('server '+c,t.test(await p.textContent('#note'))&&await p.isEnabled('#pick'))}
+await p.setInputFiles('#photo',f);await p.waitForSelector('#phx');ok('after a region refusal the AI button goes',!await vis('#phr'));await p.click('#lang');ok('English, no sideways scroll',/type the foods/.test(await p.textContent('#ph'))&&await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+console.log('errors',errs);if(errs.length)process.exitCode=1;clearTimeout(T);await b.close()})();
