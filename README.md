@@ -8,7 +8,7 @@ A bilingual food diary prototype (Traditional Chinese by default). Type a meal a
 
 - 不用登入，也不用安裝。No account or installation needed.
 - 記錄只存在你的瀏覽器。Records stay in your own browser. See [privacy.html](privacy.html).
-- 可拍攝或上傳相片作輸入參考，相片不會上傳；AI 分析尚未開放。You can take or choose a photo to look at while you type. It is not uploaded; AI photo reading is not available yet.
+- 可拍攝或上傳相片作輸入參考，在台灣、新加坡和英國，可按「AI 分析」估算食物（試用，每人每日 10 張）；按下後相片才會傳送。香港不開放 AI。You can take or choose a photo to look at while you type. In Taiwan, Singapore and the UK you can press Read with AI for an estimate (trial, 10 photos a person a day); the photo is sent only then. AI is off in Hong Kong.
 - 數值為估算，並非醫療建議。Figures are estimates, not medical advice.
 
 ## Google Drive backup

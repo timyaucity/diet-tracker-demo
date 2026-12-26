@@ -5,7 +5,7 @@
   "description": "Bilingual (Traditional Chinese and English) food diary",
   "scripts": {
     "start": "npx --yes serve .",
-    "test": "for t in log layout cloud photo photo-web compare drive; do node test/$t.test.js || exit 1; done"
+    "test": "for t in log layout cloud photo photo-web own-ai compare drive; do node test/$t.test.js || exit 1; done"
   },
   "devDependencies": { "playwright": "*" }
 }
