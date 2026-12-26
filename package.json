@@ -1,0 +1,11 @@
+{
+  "name": "diet-tracker",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Bilingual (Traditional Chinese and English) food diary",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "test": "for t in log layout cloud photo compare drive; do node test/$t.test.js || exit 1; done"
+  },
+  "devDependencies": { "playwright": "*" }
+}

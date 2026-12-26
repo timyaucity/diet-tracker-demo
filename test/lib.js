@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');exports.O=require('path').join(require('os').tmpdir());exports.run=async f=>{const b=await chromium.launch(),errs=[];const t=setTimeout(()=>{console.log('TIMEOUT');process.exit(1)},50000);
+const mk=async(o,init)=>{const c=await b.newContext(o);const p=await c.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>errs.push(e.message));if(init)await p.addInitScript(init);await p.goto(require('url').pathToFileURL(require('path').join(__dirname,'..','index.html')).href);await p.waitForTimeout(400);return p};
+await f(mk);console.log('errors',errs);clearTimeout(t);await b.close()}

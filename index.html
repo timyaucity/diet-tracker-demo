@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日飲食記錄</title>
+<meta name="claude:search" content="A bilingual (Traditional Chinese and English) food diary. Type a meal in plain words with portions and it splits it into six food groups, works out calories and nutrients, and fills a food pyramid against daily targets, in the traditional or the 2026 US inverted order. Each food carries a rating with linked research, including salmon versus sardines and animal fat. Also has a 7-day view, water cups and a guide to Taiwan, Hong Kong and US dietary guidelines. Yellow page. Also called: diet tracker, calorie counter, meal log.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--sun:light-dark(#ffd23f,#2b1530);--bg:light-dark(#fff,#1d0e21);--ink:light-dark(#2b1230,#fbeef2);--soft:light-dark(#6a5170,#c9b2cd);
+--line:light-dark(#d9cbdc,#523a57);--card:light-dark(#fff,#38203e);--red:light-dark(#c8241a,#ff8a78);--btn:light-dark(#2b1230,#ffd23f);--btnt:light-dark(#fff,#2b1230);
+--G:light-dark(#e79a45,#96571a);--P:light-dark(#f08a9b,#a23a57);--D:light-dark(#8cc4ec,#2c6896);--V:light-dark(#7cc05c,#2f7836);--F:light-dark(#ff8f63,#b04527);--O:light-dark(#d9c24a,#7f6c14);--X:light-dark(#bbaebd,#6d5a72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+.sun{background:var(--sun)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}h2{font-size:clamp(26px,3.4vw,36px);font-weight:900;line-height:1.15;margin-bottom:18px}h3{font-size:19px;font-weight:700;line-height:1.35}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:0 14px}
+button{cursor:pointer;font-weight:500}button.go{background:var(--btn);color:var(--btnt);border-color:var(--btn);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+a{color:inherit;text-underline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{justify-content:space-between}
+small,.s{font-size:14px;color:var(--soft)}.sun small,.sun .s{color:light-dark(#55350a,#c9b2cd)}
+#dp{width:auto}
+.two{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.pad{background:var(--card);border-radius:18px;padding:clamp(16px,2vw,24px)}.pad small,.pad .s{color:var(--soft)!important}
+textarea{display:block;width:100%;min-height:96px;padding:12px 14px;margin:8px 0;border:2px solid var(--ink);border-radius:12px;background:var(--card);font-size:18px;resize:vertical}
+label{font-weight:700}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:4px 4px 8px;margin:0 -4px}#chips button{flex:none;font-size:14px;padding:0 12px;border-radius:22px}
+.it{display:grid;grid-template-columns:14px minmax(0,1fr) auto 44px;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.dot{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none}
+.it .c{grid-column:2/4;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.it input{width:84px}.it select{max-width:140px}.it .k{font-weight:700;text-align:end;white-space:nowrap}
+.it .x{border:0;background:none;padding:0;font-size:22px;grid-row:1;grid-column:4}
+#unk:not(:empty){padding:12px;border-radius:12px;background:light-dark(#ffe9e5,#53232b);margin:10px 0}
+#unk .row{margin-top:6px}
+.tot{border-top:2px solid var(--ink);padding:12px 0;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px}.tot b{font-size:28px;line-height:1.1}
+#pyr{width:100%;display:block}#pyr text{fill:var(--ink)}
+.big{font-size:clamp(44px,6vw,64px);font-weight:900;line-height:1}
+.bar{height:16px;border-radius:8px;background:light-dark(#fff,#4a2f50);overflow:hidden;display:flex;margin:10px 0 6px}.bar i{display:block;height:100%}
+.bar.b{background:light-dark(#efe6f0,#4a2f50)}
+.m{margin-bottom:16px}
+.en{border-top:1px solid var(--line);padding:14px 0}.en p{margin:4px 0 8px}
+.tag{display:inline-flex;gap:6px;align-items:center;margin-inline-end:14px;font-size:14px}
+.cups{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:10px 0;max-width:420px}.cups button{padding:0;height:52px;border-radius:4px 4px 14px 14px;border:2px solid var(--D)}.cups [aria-pressed=true]{background:var(--D)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1vw,14px);text-align:center;font-size:14px}
+.wk .col{height:180px;display:flex;align-items:flex-end;position:relative;background:light-dark(#fff3c4,#38203e);border-radius:8px;overflow:hidden}.wk .col i{width:100%;background:var(--ink);opacity:.85}.wk .col u{position:absolute;inset-inline:0;border-top:2px dashed var(--red)}
+.wk button{padding:0;width:100%;font-size:14px;margin-top:6px}.g6{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:6px}.g6 i{height:12px;border-radius:3px;border:1.5px solid var(--c)}.g6 i.y{background:var(--c)}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-size:14px;border-bottom:2px solid var(--ink)}tr.on td{background:var(--sun);font-weight:700}
+.scroll{overflow-x:auto}.scroll table{min-width:620px}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.six>div{border-radius:16px;padding:18px;background:var(--c)}.six b{font-size:24px;font-weight:900;display:block;margin:4px 0}.six p{font-size:15px}
+.plate{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.plate li{padding:12px 0;border-bottom:1px solid var(--line)}.plate b{display:block}
+.mt{margin-top:36px}details{margin-top:14px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}details .row label{font-weight:500;display:grid;font-size:14px}details .row input{width:110px}
+#toast{position:fixed;inset-inline:16px;bottom:16px;margin:auto;max-width:420px;background:var(--btn);color:var(--btnt);border-radius:12px;padding:8px 8px 8px 16px;display:none;justify-content:space-between;align-items:center;z-index:5}#toast button{background:none;color:inherit;border-color:currentColor}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);align-items:start}.three>div>h3{font-size:24px;font-weight:900;padding:10px 14px;border-radius:10px;background:var(--c);margin-bottom:4px}.fm{padding:14px 0;border-bottom:1px solid var(--line)}.fm h4{margin:0;font-size:17px;line-height:1.35}.fm p{font-size:15px;margin:4px 0}
+.rt{display:inline-block;font-size:13px;font-weight:700;line-height:1.5;padding:0 8px;border-radius:6px;background:var(--c);color:var(--ink)}#ord button{font-size:14px;padding:0 12px}#ord [aria-pressed=true]{background:var(--btn);color:var(--btnt)}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}.pk button{min-height:44px}.pk [aria-pressed=true]{background:var(--btn);color:var(--btnt)}#cmpx .tk{font-size:22px;font-weight:700;line-height:1.35;margin-bottom:16px}#cmpx .two h3{margin-bottom:4px}
+.hb{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;padding:7px 0;font-size:15px}.hb i{display:block;height:20px;min-width:3px;border-radius:0 5px 5px 0;background:var(--ink)}.hb.hi i{background:var(--red)}.hb b{text-align:end}.sk{display:flex;height:40px;border-radius:8px;overflow:hidden;margin:4px 0 14px}.sk span{display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--c);overflow:hidden;white-space:nowrap}
+ul.src{padding-inline-start:20px;overflow-wrap:anywhere}
+@media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.plate{grid-template-columns:minmax(0,1fr)}.six{gap:8px}.six>div{padding:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:7em minmax(0,1fr)}.stack td::before{content:attr(data-l);color:var(--soft);font-size:14px}}
+#phb{margin-bottom:16px}#phb button{width:100%;min-height:52px;font-size:18px;margin-bottom:4px}
+#ph{border:2px solid var(--ink);border-radius:12px;padding:12px;margin-bottom:16px}#ph .hd{display:flex;gap:12px;align-items:flex-start}#ph canvas{width:96px;height:96px;border-radius:8px;flex:none}#ph fieldset{border:0;padding:0;margin:10px 0 0}#ph legend{font-weight:700;padding:0;margin-bottom:4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{padding:0 12px;font-size:15px}.seg [aria-pressed=true]{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.alt{grid-column:2/5;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.alt button{font-size:14px;padding:0 10px}
+.ml{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}.ml>b:first-child{font-size:20px;font-weight:900}.ml p{font-size:15px;margin:2px 0}.ml .n{text-align:end;white-space:nowrap}
+.hdr{padding-bottom:12px}.top{padding-top:20px}#days{margin-bottom:16px}
+#tabs{position:sticky;top:0;z-index:4;padding:0 max(4vw,16px);border-bottom:2px solid var(--ink)}#tabs .in{display:flex;gap:clamp(0px,2vw - 6px,20px);overflow-x:auto}
+#tabs button{flex:none;border:0;background:none;border-radius:0;min-height:48px;padding:0 5px;font-size:clamp(15px,2vw,18px);border-bottom:4px solid transparent}#tabs [aria-selected=true]{font-weight:900;border-color:var(--ink)}#tabs button:focus-visible{outline-offset:-3px}
+[role=tabpanel]{scroll-margin-top:52px}#ph,#txt,#lh{scroll-margin-top:64px}
+</style>
+</head>
+<body>
+<header class="band sun hdr"><div class="in row sp"><h1 data-en="Daily food log">每日飲食記錄</h1><button id="lang">English</button></div></header>
+<nav class="sun" id="tabs"><div class="in" role="tablist"><button role="tab" id="t-log" aria-controls="p-log" data-t="log" data-en="Log">記錄</button><button role="tab" id="t-foods" aria-controls="p-foods" data-t="foods" data-en="Foods Review">食物評級</button><button role="tab" id="t-guide" aria-controls="p-guide" data-t="guide" data-en="Guidance">飲食指南</button><button role="tab" id="t-ref" aria-controls="p-ref" data-t="ref" data-en="Reference">參考資料</button></div></nav>
+<div role="tabpanel" id="p-log" aria-labelledby="t-log">
+<section class="band sun top"><div class="in">
+<div class="row" id="days"><button id="prev" aria-label="前一天">‹</button><input type="date" id="dp" aria-label="日期"><button id="next" aria-label="後一天">›</button></div>
+
+<div class="two">
+<div class="pad">
+<div id="phb" hidden><button class="go" id="pick" data-en="Take or choose a meal photo">拍攝或選擇餐點相片</button><input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden><p class="s" data-en="Claude reads the photo with your account and usage. The photo is not saved in this log.">由 Claude 分析相片，使用你的帳戶用量。相片不會存入記錄。</p></div>
+<div id="ph" hidden></div>
+<label for="txt" data-en="What did you eat, and how much?">吃了什麼？份量多少？</label>
+<textarea id="txt" spellcheck="false"></textarea>
+<div id="chips"></div>
+<div id="unk" role="status"></div>
+<div id="items"></div>
+<div class="tot"><span data-en="This meal">這一餐</span><span><b id="mk">0</b> kcal</span><span class="s" id="mm" style="flex-basis:100%"></span></div>
+<div class="row"><select id="meal" aria-label="餐次"></select><button class="go" id="save"></button><button id="clear" data-en="Clear">清除</button><button id="ai" hidden data-en="Ask Claude to estimate">請 Claude 估算</button></div>
+<p class="s" id="note" style="margin-top:10px"></p>
+</div>
+<div>
+<div class="row sp" style="align-items:flex-end"><div><span class="big" id="dk">0</span> <span id="dt"></span></div><select id="lv" aria-label="每日熱量目標"></select></div>
+<div class="bar" id="kb"></div><p class="s" id="kn"></p>
+<div class="row" style="margin-top:14px" role="group" id="ord"><button data-o="0" data-en="Traditional order">傳統次序</button><button data-o="1" data-en="US 2026 inverted order">美國 2026 倒金字塔</button></div>
+<svg id="pyr" role="img" style="margin-top:10px"></svg>
+<p class="s" id="pn" style="margin-top:8px"></p>
+</div></div></div></section>
+
+<section class="band"><div class="in two">
+<div><h2 id="lh"></h2><div id="log"></div><div class="row" style="margin-top:10px"><button id="copy" data-en="Copy all records for Excel">複製全部記錄（可貼到 Excel）</button></div><p class="s" id="sync" style="margin-top:10px"></p>
+<div id="gd" hidden style="margin-top:14px"><div class="row"><button id="gdb"></button><button id="gdx" hidden data-en="Disconnect">中斷連接</button></div><p class="s" id="gds" role="status" style="margin-top:8px"></p></div></div>
+<div><h2 data-en="What to eat next">下一餐可以補什麼</h2><div id="adv" class="m"></div>
+<h3 data-en="Energy sources">熱量來源</h3><div id="mac" class="m"></div>
+<h3 data-en="Food quality, by calories">食物質素（按熱量）</h3><div id="ql" class="m"></div>
+<h3 data-en="Water: 6 to 8 cups a day">飲水：每日 6 至 8 杯</h3><div class="cups" id="cups"></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in"><h2 data-en="Last 7 days">最近 7 天</h2><div class="wk" id="wk"></div><p class="s" style="margin-top:12px" data-en="Column: calories; dashed line: your target. A filled square means that food group reached 80% of its target. Tap a day to open it.">直條為熱量，虛線為你的目標。小方格填滿代表該類食物達到建議量的 80%。點日期可查看當天。</p></div></section>
+</div>
+
+<div role="tabpanel" id="p-foods" aria-labelledby="t-foods" hidden>
+<section class="band"><div class="in"><h2 data-en="Which foods are good for you? The evidence, food by food">哪些食物好？逐類檢視研究</h2>
+<p style="max-width:70ch;margin-bottom:24px" data-en="Ratings are this page's reading of the reviews and trials linked under each food. Most of this research observes what people eat, so it shows links rather than proof of cause. What a food replaces, and how much you eat, often matters more than the food alone.">評級是本頁綜合各項研究後的判斷，來源列在每類之下。大部分是觀察性研究，只能顯示關聯，不能證明因果。吃多少、用來代替什麼，往往比單一食物本身更重要。</p>
+<div class="three" id="rev"></div></div></section>
+
+</div>
+
+<div role="tabpanel" id="p-guide" aria-labelledby="t-guide" hidden>
+<section class="band"><div class="in">
+<h2 data-en="Nutrition guidelines">營養指南</h2>
+<h3 data-en="Has the order of the food pyramid changed?">食物金字塔的次序改變了嗎？</h3>
+<p style="max-width:70ch;margin:6px 0 36px" data-en="In the US, yes. The guidelines of January 2026 turned the pyramid over: protein, dairy, healthy fats, vegetables and fruit sit at the wide top, and whole grains at the narrow tip. The limit on saturated fat stayed at 10% of calories, so the new picture is not a licence for unlimited butter and meat. Hong Kong's pyramid still has grains at the base. Taiwan published a draft in March 2026 that keeps its six groups but moves protein from meat towards beans and eggs. No final Taiwan version could be confirmed, so this page's targets still follow the 2018 guide.">美國改了。2026 年 1 月的指南把金字塔倒轉：蛋白質、乳品、健康油脂、蔬菜和水果在最闊的頂部，全穀在最窄的底部。但飽和脂肪上限仍是總熱量的 10%，新圖不代表牛油和肉可以無限吃。香港的金字塔仍以穀物為底層。臺灣在 2026 年 3 月公布草案，保留六大類，但把蛋白質來源由肉類轉向豆類和蛋。由於未能確認正式版，本頁目標仍按 2018 年版計算。</p>
+<h3 data-en="Taiwan: Daily Dietary Guide by calorie level (2018)">臺灣：每日飲食指南（2018 年版，依熱量）</h3><p class="s" data-en="These are the targets this page tracks. The highlighted row is yours.">本頁以此為每日目標，標示的一列是你的設定。</p>
+<div class="scroll"><table><thead id="th"></thead><tbody id="tw"></tbody></table></div>
+<h3 class="mt" data-en="Taiwan: My Plate in six lines">臺灣：我的餐盤六句口訣</h3><ul class="plate" id="plate"></ul>
+<h3 class="mt" data-en="How the guides compare">各地指南比較</h3>
+<table class="stack"><thead id="ch"></thead><tbody id="cmp"></tbody></table>
+<p style="max-width:70ch;margin-top:14px" data-en="Serving sizes differ between places, so do not compare the numbers directly. Between the two US pyramids came MyPlate (2011), with half the plate for vegetables and fruit. Harvard's Nutrition Source questioned how prominently the 2026 picture shows foods high in saturated fat, and the American Heart Association warned that the advice on red meat could push people over the saturated fat limit.">各地「一份」的大小不同，數字不宜直接比較。兩個美國金字塔之間還有 2011 年的 MyPlate，蔬果佔餐盤一半。哈佛大學 Nutrition Source 質疑 2026 年的圖過於突顯高飽和脂肪的食物；美國心臟協會則擔心有關紅肉的建議會令人攝取過多飽和脂肪。</p>
+<h3 class="mt" data-en="Taiwan's 2026 draft: where protein should come from">臺灣 2026 年草案：蛋白質應來自哪裡</h3><div id="tw26"></div>
+<h3 class="mt" data-en="How the numbers are worked out">數字怎樣計算</h3>
+<p style="max-width:70ch" data-en="Weights are edible cooked portions. Food values are approximate reference figures per 100 g, not lab results for your dish. Servings follow the Taiwan exchange list: 15 g carbohydrate per grain or fruit serving (4 grain servings make 1 bowl), 7 g protein per protein serving, 5 g fat per oil serving, 100 g per vegetable serving. For fried, braised or stewed dishes, the page adds cooking oil, which you can change or remove. Sodium counts only what is listed, so add salt and sauces yourself if you cooked with them. Targets are for healthy adults. Children, pregnant people and anyone with diabetes, kidney disease or another condition should follow their doctor or dietitian.">重量以煮熟後可食部分計。食物數值是每 100 克的約略參考值，並非你那道菜的化驗結果。份數按臺灣食物代換表換算：全榖與水果每份含醣 15 克（全榖 4 份為 1 碗）、豆魚蛋肉每份蛋白質 7 克、油脂每份脂肪 5 克、蔬菜每份 100 克。煎炒炆煮的菜式會自動加入烹調油，可自行修改或刪除。鈉只計算已列出的食物，下廚時用了鹽或醬汁，請自行加上。目標適用於健康成人；兒童、孕婦、糖尿病、腎病或其他病患，請依醫師或營養師建議。</p>
+
+</div></section>
+
+<section class="band sun"><div class="in"><h2 data-en="Six food groups: what one serving looks like">六大類食物：一份有多少</h2><div class="six" id="six"></div>
+<details><summary data-en="Not sure of your calorie target? Estimate it">不確定熱量目標？估算一下</summary>
+<div class="row" style="align-items:flex-end"><label><span data-en="Height (cm)">身高（公分）</span><input id="ht" type="number" inputmode="decimal" min="120" max="220"></label><label><span data-en="Weight (kg)">體重（公斤）</span><input id="wt" type="number" inputmode="decimal" min="30" max="200"></label><label><span data-en="Activity">活動量</span><select id="act"></select></label><button id="calc" class="go" data-en="Set target">套用目標</button></div><p id="cr" role="status" style="margin-top:8px"></p></details></div></section>
+</div>
+
+<div role="tabpanel" id="p-ref" aria-labelledby="t-ref" hidden>
+<section class="band sun"><div class="in"><h2 data-en="Compare foods side by side">食物營養比較</h2>
+<div class="pk" id="cpk" role="group" aria-label="食物類別"></div>
+<div id="cmpx" aria-live="polite"></div></div></section>
+
+<section class="band"><div class="in"><h2 data-en="What 20 real meal photos taught this page">20 張真實餐點相片的測試</h2>
+<p style="max-width:70ch;margin-bottom:24px" data-en="Claude looked at 20 photos of home, takeaway and restaurant meals. The amounts are visual estimates and none was weighed, so treat them as a starting point. Load a meal to see the follow-up questions the photo button uses.">Claude 看過 20 張家常、外賣和餐廳餐點的相片。份量全憑目測，沒有秤重，只可作起點。按「載入」可試用相片功能的跟進問題。</p>
+<ul class="plate" id="less"></ul>
+<details><summary data-en="See all 20 meals">查看全部 20 餐</summary><div id="meals"></div></details></div></section>
+
+<section class="band sun"><div class="in"><h2 data-en="Sources and further reading">資料來源與延伸閱讀</h2><ul class="src" id="src"></ul></div></section>
+</div>
+
+<footer class="band" style="padding-top:0"><div class="in s"><span data-en="Prototype for testing. Figures are estimates, not medical advice.">測試版。數值為估算，並非醫療建議。</span> <a id="pv" href="privacy.html" hidden data-en="Privacy">私隱說明</a></div></footer>
+<div id="toast" role="status"><span></span><button data-en="Undo">復原</button></div>
+
+<script src="foods.js"></script>
+<script src="evidence.js"></script>
+<script src="parser.js"></script>
+<script src="meals.js"></script>
+<script src="compare.js"></script>
+<script src="config.js"></script>
+<script src="drive.js"></script>
+<script src="app.js"></script>
+</body></html>

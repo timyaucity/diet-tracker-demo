@@ -1,0 +1,26 @@
+// Google Drive backup against a stand-in for Google: two devices, deletion, newest wins, refusal, expiry, bad file
+const {chromium}=require('playwright'),path=require('path'),url=require('url').pathToFileURL(path.join(__dirname,'..','index.html')).href;
+(async()=>{const b=await chromium.launch(),errs=[],T=setTimeout(()=>{console.log('TIMEOUT');process.exit(1)},55000);let file=null,creates=0,fail=0,bad=[];
+const ok=(n,c)=>{console.log(c?'ok  ':'FAIL',n);if(!c)process.exitCode=1};
+const dev=async(id='test.apps.googleusercontent.com')=>{const c=await b.newContext({viewport:{width:360,height:800}});
+  await c.route('**/config.js',r=>r.fulfill({contentType:'text/javascript',body:`const GOOGLE_CLIENT_ID='${id}';`}));
+  await c.route('https://accounts.google.com/**',r=>r.fulfill({contentType:'text/javascript',body:`window.gsi={grant:true,exp:3600,revoked:0};window.google={accounts:{oauth2:{initTokenClient:o=>({requestAccessToken:()=>setTimeout(()=>gsi.grant?o.callback({access_token:'T',expires_in:gsi.exp}):o.error_callback({type:'popup_closed'}),20)}),hasGrantedAllScopes:()=>true,revoke:()=>gsi.revoked++}}}`}));
+  await c.route('https://www.googleapis.com/**',async r=>{const q=r.request(),u=q.url(),m=q.method(),h={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'};if(m==='OPTIONS')return r.fulfill({status:204,headers:h});if(q.headers().authorization!=='Bearer T')bad.push(u);const j=x=>r.fulfill({status:200,headers:h,contentType:'application/json',body:typeof x==='string'?x:JSON.stringify(x)});
+    if(fail)return r.fulfill({status:fail,headers:h,body:'{}'});if(m==='GET')return u.includes('alt=media')?j(file):j({files:file?[{id:'F'}]:[]});
+    const d=q.postData();if(m==='POST'){creates++;file=d.slice(d.indexOf('{"v":1'),d.lastIndexOf('}')+1)}else file=d;return j({id:'F'})});
+  const p=await c.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>errs.push(e.message));await p.goto(url);await p.waitForTimeout(300);return p};
+const add=async(p,t)=>{await p.fill('#txt',t);await p.waitForTimeout(300);await p.click('#save')},st=(p,s)=>p.waitForFunction(s=>document.getElementById('gdb').textContent===s,s),n=p=>p.locator('#log [data-a=del]').count(),names=()=>Object.values(JSON.parse(file).docs).map(d=>d.text).sort().join('|');
+const z=await dev('');ok('no client ID: button hidden',await z.locator('#gd').isHidden());
+const A=await dev();ok('button shown',await A.locator('#gdb').isVisible());await add(A,'一個蘋果');ok('nothing sent before connecting',file===null);
+await A.evaluate(()=>gsi.grant=false);await A.click('#gdb');await st(A,'重新連接並同步');ok('refusal explained',/未能連接/.test(await A.textContent('#gds')));
+await A.evaluate(()=>gsi.grant=true);await A.click('#gdb');await st(A,'立即同步');ok('first backup',creates===1&&names()==='一個蘋果');
+await add(A,'一杯低脂奶');await A.waitForTimeout(2200);ok('later change backs up by itself',names()==='一個蘋果|一杯低脂奶'&&creates===1);
+const B=await dev();await add(B,'一條香蕉');await B.click('#gdb');await st(B,'立即同步');ok('second device merges',await n(B)===3&&names().split('|').length===3);
+await B.locator('#log [data-a=del]').first().click();await B.waitForTimeout(2200);const left=names();await A.click('#gdb');await A.waitForTimeout(500);ok('deletion reaches first device',await n(A)===2&&names()===left);
+await A.reload();await A.waitForTimeout(400);ok('after reload asks to reconnect',await A.textContent('#gdb')==='重新連接並同步'&&await n(A)===2);
+fail=500;await A.click('#gdb');await A.waitForFunction(()=>/同步失敗/.test(document.getElementById('gds').textContent));ok('server error keeps records',await n(A)===2);fail=401;await A.click('#gdb');await A.waitForFunction(()=>/登入已結束/.test(document.getElementById('gds').textContent));ok('expired sign-in explained',true);fail=0;
+const good=file;file='{"hello":1}';await A.click('#gdb');await A.waitForFunction(()=>/無法讀取/.test(document.getElementById('gds').textContent));ok('unreadable backup not overwritten',file==='{"hello":1}');
+const x=JSON.parse(good);x.docs['bad"><img>']={type:'entry'};x.docs.e1={type:'entry',date:'2026-01-01',meal:'b',ts:1,items:[{gr:'x'}]};file=JSON.stringify(x);await A.click('#gdb');await st(A,'立即同步');ok('malformed records dropped',!/img|e1"/.test(file));
+await A.screenshot({path:path.join(require('os').tmpdir(),'drive.png'),fullPage:true});await A.click('#gdx');ok('disconnect revokes, keeps records and file',await A.evaluate(()=>gsi.revoked)===1&&await n(A)===2&&!!file);
+await A.click('#lang');ok('English',await A.textContent('#gdb')==='Connect Google Drive');ok('no sideways scroll',await A.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));ok('token on every call',!bad.length);
+console.log('errors',errs);if(errs.length)process.exitCode=1;clearTimeout(T);await b.close()})();
