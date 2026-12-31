@@ -71,6 +71,9 @@ ul.src{padding-inline-start:20px;overflow-wrap:anywhere}
 #tabs{position:sticky;top:0;z-index:4;padding:0 max(4vw,16px);border-bottom:2px solid var(--ink)}#tabs .in{display:flex;gap:clamp(0px,2vw - 6px,20px);overflow-x:auto}
 #tabs button{flex:none;border:0;background:none;border-radius:0;min-height:48px;padding:0 5px;font-size:clamp(15px,2vw,18px);border-bottom:4px solid transparent}#tabs [aria-selected=true]{font-weight:900;border-color:var(--ink)}#tabs button:focus-visible{outline-offset:-3px}
 [role=tabpanel]{scroll-margin-top:52px}#ph,#txt,#lh{scroll-margin-top:64px}
+.nu{padding:10px 0;border-top:1px solid var(--line)}.nu .bar{height:10px;margin:6px 0}.nu.bad .row b,.nu.bad p b{color:var(--red)}#nt h4{margin:16px 0 6px}
+.dish{border:2px solid var(--ink);border-radius:12px;padding:12px;margin:12px 0;scroll-margin-top:64px}.dish .hd{display:flex;gap:10px;align-items:center}.dish .hd>div{flex:1;min-width:0}.dish canvas{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}.dish .hd .x{border:0;background:none;font-size:22px;padding:0;min-width:44px}.dish fieldset{border:0;padding:0;margin:10px 0 0}.dish legend{font-weight:700;padding:0;margin-bottom:4px}
+.ad{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px}.ad input{flex:1 1 170px;min-width:0}.it .ad{grid-column:2/5;padding:0}.it .ad input{width:auto}.oth{margin:18px 0 6px}#phh{width:100%;margin-top:6px}
 </style>
 </head>
 <body>
@@ -105,6 +108,7 @@ ul.src{padding-inline-start:20px;overflow-wrap:anywhere}
 <div><h2 id="lh"></h2><div id="log"></div><div class="row" style="margin-top:10px"><button id="copy" data-en="Copy all records for Excel">複製全部記錄（可貼到 Excel）</button></div><p class="s" id="sync" style="margin-top:10px"></p>
 <div id="gd" hidden style="margin-top:14px"><div class="row"><button id="gdb"></button><button id="gdx" hidden data-en="Disconnect">中斷連接</button></div><p class="s" id="gds" role="status" style="margin-top:8px"></p></div></div>
 <div><h2 data-en="What to eat next">下一餐可以補什麼</h2><div id="adv" class="m"></div>
+<div class="row sp" style="margin-top:20px"><h3 style="margin:0" data-en="Daily nutrients">每日營養素</h3><select id="sx" aria-label="參考對象 / Goals for"></select></div><div id="nt"></div><p class="s" id="nn"></p><p class="s m" data-en="General advice for healthy adults. With kidney or heart disease, or on blood pressure medicine, ask your doctor before eating more potassium.">以上為健康成人的一般建議。腎病、心臟病患者或正服用降血壓藥的人，增加鉀的攝取前請先問醫生。</p>
 <h3 data-en="Energy sources">熱量來源</h3><div id="mac" class="m"></div>
 <h3 data-en="Food quality, by calories">食物質素（按熱量）</h3><div id="ql" class="m"></div>
 <h3 data-en="Water: 6 to 8 cups a day">飲水：每日 6 至 8 杯</h3><div class="cups" id="cups"></div></div>
@@ -133,7 +137,7 @@ ul.src{padding-inline-start:20px;overflow-wrap:anywhere}
 <p style="max-width:70ch;margin-top:14px" data-en="Serving sizes differ between places, so do not compare the numbers directly. Between the two US pyramids came MyPlate (2011), with half the plate for vegetables and fruit. Harvard's Nutrition Source questioned how prominently the 2026 picture shows foods high in saturated fat, and the American Heart Association warned that the advice on red meat could push people over the saturated fat limit.">各地「一份」的大小不同，數字不宜直接比較。兩個美國金字塔之間還有 2011 年的 MyPlate，蔬果佔餐盤一半。哈佛大學 Nutrition Source 質疑 2026 年的圖過於突顯高飽和脂肪的食物；美國心臟協會則擔心有關紅肉的建議會令人攝取過多飽和脂肪。</p>
 <h3 class="mt" data-en="Taiwan's 2026 draft: where protein should come from">臺灣 2026 年草案：蛋白質應來自哪裡</h3><div id="tw26"></div>
 <h3 class="mt" data-en="How the numbers are worked out">數字怎樣計算</h3>
-<p style="max-width:70ch" data-en="Weights are edible cooked portions. Food values are approximate reference figures per 100 g, not lab results for your dish. Servings follow the Taiwan exchange list: 15 g carbohydrate per grain or fruit serving (4 grain servings make 1 bowl), 7 g protein per protein serving, 5 g fat per oil serving, 100 g per vegetable serving. For fried, braised or stewed dishes, the page adds cooking oil, which you can change or remove. Sodium counts only what is listed, so add salt and sauces yourself if you cooked with them. Targets are for healthy adults. Children, pregnant people and anyone with diabetes, kidney disease or another condition should follow their doctor or dietitian.">重量以煮熟後可食部分計。食物數值是每 100 克的約略參考值，並非你那道菜的化驗結果。份數按臺灣食物代換表換算：全榖與水果每份含醣 15 克（全榖 4 份為 1 碗）、豆魚蛋肉每份蛋白質 7 克、油脂每份脂肪 5 克、蔬菜每份 100 克。煎炒炆煮的菜式會自動加入烹調油，可自行修改或刪除。鈉只計算已列出的食物，下廚時用了鹽或醬汁，請自行加上。目標適用於健康成人；兒童、孕婦、糖尿病、腎病或其他病患，請依醫師或營養師建議。</p>
+<p style="max-width:70ch" data-en="Weights are edible cooked portions. Food values are approximate reference figures per 100 g, not lab results for your dish. Servings follow the Taiwan exchange list: 15 g carbohydrate per grain or fruit serving (4 grain servings make 1 bowl), 7 g protein per protein serving, 5 g fat per oil serving, 100 g per vegetable serving. For fried, braised or stewed dishes, the page adds cooking oil, which you can change or remove. Daily nutrients come from USDA figures, and free sugar is an estimate. Limits follow the WHO; goals follow Taiwan's 8th edition intakes, using the higher goal until you choose a group. Sodium counts only what is listed, so add salt and sauces yourself if you cooked with them. Targets are for healthy adults. Children, pregnant people and anyone with diabetes, kidney disease or another condition should follow their doctor or dietitian.">重量以煮熟後可食部分計。食物數值是每 100 克的約略參考值，並非你那道菜的化驗結果。份數按臺灣食物代換表換算：全榖與水果每份含醣 15 克（全榖 4 份為 1 碗）、豆魚蛋肉每份蛋白質 7 克、油脂每份脂肪 5 克、蔬菜每份 100 克。煎炒炆煮的菜式會自動加入烹調油，可自行修改或刪除。每日營養素取自美國農業部數據，游離糖為估算；上限按世衞建議，目標按臺灣第八版參考攝取量，未選擇性別時採用較高的目標。鈉只計算已列出的食物，下廚時用了鹽或醬汁，請自行加上。目標適用於健康成人；兒童、孕婦、糖尿病、腎病或其他病患，請依醫師或營養師建議。</p>
 
 </div></section>
 
@@ -158,7 +162,7 @@ ul.src{padding-inline-start:20px;overflow-wrap:anywhere}
 <footer class="band" style="padding-top:0"><div class="in s"><span data-en="Prototype for testing. Figures are estimates, not medical advice.">測試版。數值為估算，並非醫療建議。</span> <a id="pv" href="privacy.html" hidden data-en="Privacy">私隱說明</a></div></footer>
 <div id="toast" role="status"><span></span><button data-en="Undo">復原</button></div>
 
-<script src="foods.js"></script>
+<script src="foods.js"></script><script src="nutrients.js"></script>
 <script src="evidence.js"></script>
 <script src="parser.js"></script>
 <script src="meals.js"></script>

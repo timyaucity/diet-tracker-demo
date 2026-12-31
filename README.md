@@ -9,11 +9,13 @@ A bilingual food diary prototype (Traditional Chinese by default). Type a meal a
 - 不用登入，也不用安裝。No account or installation needed.
 - 記錄只存在你的瀏覽器。Records stay in your own browser. See [privacy.html](privacy.html).
 - 可拍攝或上傳相片作輸入參考，在台灣、新加坡和英國，可按「AI 分析」估算食物（試用，每人每日 10 張）；按下後相片才會傳送。香港不開放 AI。You can take or choose a photo to look at while you type. In Taiwan, Singapore and the UK you can press Read with AI for an estimate (trial, 10 photos a person a day); the photo is sent only then. AI is off in Hong Kong.
+- 一餐可拍多張相片，每張成為一道菜；也可輸入漏了的食物、更正認錯的食物。A meal can have several photos, one dish each. Add missed foods or correct wrong ones.
+- 每日營養素：鈉、飽和脂肪、糖的上限，以及蛋白質、纖維、鉀、鈣、鐵、維他命 C 的目標。Daily limits for sodium, saturated fat and sugar; goals for protein, fibre, potassium, calcium, iron and vitamin C.
 - 數值為估算，並非醫療建議。Figures are estimates, not medical advice.
 
 ## Google Drive backup
 
-Optional, and hidden until `config.js` has a Google sign-in client ID. The page can reach only the one file it creates. Never put a client secret in this repository.
+Optional. The page can reach only the one file it creates. Never put a client secret in this repository.
 
 ## Run and test
 
