@@ -2,6 +2,7 @@
 // Free sugar means sugar added to food, plus honey, syrup and juice. USDA lists only total sugar, so it is an estimate for mixed foods.
 // Some figures are estimates too: recipes USDA lacks (bubble tea, meat floss, galettes) and bread without added minerals.
 const NU={};`
+bamboo|est|.1|0|80|8|.3|1.1
 flour|168894|.2|0|107|15|4.6|0
 cream|2705597|20|0|97|61|0|.6
 fsauce|174531|0|3|288|43|.8|.5

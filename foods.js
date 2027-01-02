@@ -173,12 +173,13 @@ pate|肝醬|Pâté|鵝肝,鵝肝醬,liver pate|P|319|14|28|1.5|0|tbsp:15|2tbsp
 crois|牛角包|Croissant|牛角酥,可頌|G|406|8.2|21|46|2.6|pc:60|1pc
 knuck|豬手|Pork knuckle|豬腳,豬蹄,豬肘,pork hock|P|270|24|19|0|0|pc:200|1pc
 ccheese|忌廉芝士|Cream cheese|奶油乳酪,cream cheese|O|350|6.2|34|5.5|0|tbsp:15|2tbsp
+bamboo|竹筍|Bamboo shoots|筍,筍乾,筍片,筍絲,bamboo shoot,menma|V|19|1.7|.4|3.2|1.4|bowl:130|.5bowl
 sprout|芽菜|Bean sprouts|豆芽,大豆芽菜,銀芽,bean sprout,beansprout|V|21|2|.1|4.2|.8|bowl:120|.5bowl
 mbeef|免治牛肉|Minced beef|牛絞肉,牛肉碎,minced beef,ground beef,beef mince|P|253|27|15|0|0|tbsp:15|90g
 `.trim().split('\n').map(l=>{const a=l.split('|'),us={};a[10].split(',').forEach(x=>{const[u,g]=x.split(':');us[u]=+g});const d=a[11].match(/^([\d.]+)(\w+)$/);
 return{id:a[0],zh:a[1],en:a[2],al:a[3].split(','),grp:a[4],per:a.slice(5,10).map(Number),us,dq:+d[1],du:d[2]}});
 // Sodium, approximate mg per 100 g. Plain foods are counted without added salt, which is listed as its own item.
-const NA={};`flour2 cream21 fsauce7851 brisk65 cmilk13 cpaste2500 pastry253 chili1300 gochu2700 lentil2 chick7 lapch1700 tonk350 miso3728 kimchi498 choriz983 bbean343 skraut661 coconut37 ypud284 lunch1411 crab395 srice5 paneer30 dosa309 roastp156 pretz783 eel65 rcake200 cmrice182 cmlk127 naan465 milkp535 scone446 pate697 crois384 knuck500 ccheese314 sprout10 mbeef80 wrice1 brice4 mrice3 quin7 congee5 oat5 noodle130 vermi20 pasta50 bread480 wbread450 bun300 potato6 swpot30 taro15 corn15 pumpk2 redb5 cereal500 dumpl350 fries210
+const NA={};`bamboo7 flour2 cream21 fsauce7851 brisk65 cmilk13 cpaste2500 pastry253 chili1300 gochu2700 lentil2 chick7 lapch1700 tonk350 miso3728 kimchi498 choriz983 bbean343 skraut661 coconut37 ypud284 lunch1411 crab395 srice5 paneer30 dosa309 roastp156 pretz783 eel65 rcake200 cmrice182 cmlk127 naan465 milkp535 scone446 pate697 crois384 knuck500 ccheese314 sprout10 mbeef80 wrice1 brice4 mrice3 quin7 congee5 oat5 noodle130 vermi20 pasta50 bread480 wbread450 bun300 potato6 swpot30 taro15 corn15 pumpk2 redb5 cereal500 dumpl350 fries210
 chleg90 chleg290 drum95 thigh90 breast75 wing85 duck300 beef60 pork60 belly60 mince75 charsiu800 lamb70 saus900 ham1100 fish90 salmon60 sardine400 macke90 anchov800 predf90 tuna250 fball650 shrimp200 squid300 clam300
 egg140 eggw165 tofu10 dtofu300 soy40 edam6 milk45 lmilk45 smilk45 yog50 cheese900 tomato5 ctom5 choy40 spin70 broc35 carrot60 radish35 cuc2 eggpl2 pepper4 onion4 mush5 bean3 salad20 kelp400
 apple1 banana1 orange1 guava2 kiwi3 grape2 berry1 mango1 papaya8 pine1 melon10 pear1 fruit2 oil0 butter600 lard0 coco0 mayo600 avo7 nuts5 seed15 pbut400 juice2 cola5 btea30 bubble20 coffee2 latte45 tea1 sugar1 cake300 cookie400 choc60 ice80 crisp500 beer4 wine5

@@ -1,6 +1,7 @@
 // Turns free text (Chinese or English) into food items with quantities.
 const FOOD={};FOODS.forEach(f=>FOOD[f.id]=f);
-const norm=s=>s.replace(/½/g,' 1/2').replace(/¼/g,' 1/4').replace(/¾/g,' 3/4').normalize('NFKC').toLowerCase().replace(/(?<![無椒少低食海])鹽(?![酥焗水])/g,'食鹽')
+const CF='一二三四五六七八九十';
+const norm=s=>s.replace(/([二三四五六七八九十])分之([一二三四五六七八九])/g,(m,a,b)=>` ${CF.indexOf(b)+1}/${CF.indexOf(a)+1} `).replace(/⅓/g,' 1/3').replace(/⅔/g,' 2/3').replace(/½/g,' 1/2').replace(/¼/g,' 1/4').replace(/¾/g,' 3/4').normalize('NFKC').toLowerCase().replace(/(?<![無椒少低食海])鹽(?![酥焗水])/g,'食鹽')
   .replace(/\b(white|brown|red)( rice)?\s*(and|&|\+|with|or)\s*(white|brown|red) rice/g,'$1 rice and $4 rice');
 const AL={};
 for(const f of FOODS)for(const a of [f.zh,f.en,...f.al])AL[norm(a)]??=f;
@@ -22,7 +23,7 @@ const UX=UN.map(([u,r])=>[u,new RegExp(`^(?:${r})$`)]);
 function num(s){s=s.trim();let m;if(m=s.match(/^(\d+)\s+(\d+)\/(\d+)$/))return+m[1]+m[2]/m[3];if(m=s.match(/^(\d+)\s*\/\s*(\d+)$/))return+m[2]?m[1]/m[2]:1;if(/^\d/.test(s))return+s;
   if(s.includes('十')){const[a,b]=s.split('十');return(CN[a]||1)*10+(CN[b]||0)}if(CN[s])return CN[s];
   const h=/ and a half$/.test(s)?.5:0;s=s.replace(/ and a half$/,'');return(/half/.test(s)?.5:/quarter/.test(s)?.25:/couple/.test(s)?2:EN[s]||1)+h}
-function qty(t){let r=null,m;QRE.lastIndex=0;while(m=QRE.exec(t)){const u=m[3]?UX.find(x=>x[1].test(m[3]))[0]:null,end=/^\s*(of|的)?\s*$/.test(t.slice(QRE.lastIndex));
+function qty(t){let r=null,m;QRE.lastIndex=0;while(m=QRE.exec(t)){const u=m[3]?UX.find(x=>x[1].test(m[3]))[0]:null,end=/^\s*(of|的)?\s*(a |the )?(restaurant|take-?away|take-?out|homemade|餐廳|外賣|家常)?\s*$/.test(t.slice(QRE.lastIndex));
   if(!u&&!end)continue;const z=/大|large|big/.test(m[2]||'')?1.3:/小|細|small/.test(m[2]||'')?.75:1;r={q:num(m[1])+(m[4]?.5:0),u,z,i:m.index,end:QRE.lastIndex,touch:end&&!/^\s+$/.test(t.slice(QRE.lastIndex))}}return r}
 const MASS={g:1,ml:1,kg:1000,oz:28.35,lb:453.6,tael:37.5};
 const GEN={pint:568,bowl:200,cup:240,plate:250,tbsp:15,tsp:5,slice:25,fist:130,palm:90};
@@ -32,7 +33,7 @@ function unitG(f,u){if(MASS[u])return MASS[u];if(f.us[u])return f.us[u];if(u==='
 function serv(it){const g=it.gr/100,p=it.per;return{G:p[3]*g/60,P:p[1]*g/7,D:p[1]*g/8,V:g,F:p[3]*g/15,O:p[2]*g/5}[it.grp]||0}
 function mk(f,q,u,est){const us={...f.us};if(!us[u]&&u!=='g')us[u]=unitG(f,u);q=Math.round(q*100)/100;return{f:f.id,zh:f.zh,en:f.en,grp:f.grp,per:f.per,us,q,u,gr:Math.round(q*(us[u]||1)*10)/10,est:!!est}}
 const OUT=/餐廳|酒樓|酒家|食肆|外賣|外帶|外食|restaurant|take-?away|take-?out/;
-const STOP=/茶?餐廳|酒樓|酒家|食肆|外賣|外帶|外食|家常|混合|混|加上|加|配上?|搭配|和|與|跟|同埋?|及|以及|水煮|紅燒|煮|炒|煎|炸|蒸|燜|炆|燉|烤|燒|滷|焗|白灼|灼|烚|燙|的|了|吃|食|喝|飲|我|早餐|午餐|晚餐|今天|一起|少許|一些|些|有|再|用|去皮|無糖|熱|凍|冰|新鮮|大|小|半|約|大約/g;
+const STOP=/溏心|茶?餐廳|酒樓|酒家|食肆|外賣|外帶|外食|家常|混合|混|加上|加|配上?|搭配|和|與|跟|同埋?|及|以及|水煮|紅燒|煮|炒|煎|炸|蒸|燜|炆|燉|烤|燒|滷|焗|白灼|灼|烚|燙|的|了|吃|食|喝|飲|我|早餐|午餐|晚餐|今天|一起|少許|一些|些|有|再|用|去皮|無糖|熱|凍|冰|新鮮|大|小|半|約|大約/g;
 const STEN=new Set('a an the of and with plus or in on some mixed mix mixture cooked cook cooking fried deep stir pan steamed steam boiled boil roasted roast grilled grill baked bake braised stewed stew i ate had eat drank drink for my to fresh hot cold cup little bit small large medium big about then also breakfast lunch dinner today no without skinless unsweetened sliced chopped each per restaurant takeaway take-away takeout take-out style homemade'.split(' '));
 const RICE=new Set(['wrice','brice','mrice','quin']);
 function parse(text){
