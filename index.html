@@ -75,6 +75,8 @@ ul.src{padding-inline-start:20px;overflow-wrap:anywhere}
 .dish{border:2px solid var(--ink);border-radius:12px;padding:12px;margin:12px 0;scroll-margin-top:64px}.dish .hd{display:flex;gap:10px;align-items:center}.dish .hd>div{flex:1;min-width:0}.dish canvas{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}.dish .hd .x{border:0;background:none;font-size:22px;padding:0;min-width:44px}.dish fieldset{border:0;padding:0;margin:10px 0 0}.dish legend{font-weight:700;padding:0;margin-bottom:4px}
 .ad{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px}.ad input{flex:1 1 170px;min-width:0}.it .ad{grid-column:2/5;padding:0}.it .ad input{width:auto}.oth{margin:18px 0 6px}#phh{width:100%;margin-top:6px}
 .lb{margin:10px 0;padding:10px 0;border-block:1px solid var(--line)}.lb p{margin:0 0 8px}.lb p.s{margin:8px 0}.lb details{margin-top:6px}.lt{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}.lt th,.lt td{text-align:end;padding:4px 0 4px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.lt :is(th,td):first-child{text-align:start;padding-left:0}
+.sm td{vertical-align:top;white-space:nowrap}.sm td:first-child{white-space:normal}.sm td span{display:block;font-size:14px}.sm .on{background:var(--tint,transparent)}.sm button{font-size:14px;padding:0 10px}
+#sims details{border-top:1px solid var(--line)}#sims summary{display:block;min-height:48px;padding:10px 0;cursor:pointer}#sims .lk{display:block;font-weight:400;font-size:15px}
 #ll details{border-top:1px solid var(--line)}#ll summary{display:block;min-height:48px;padding:10px 0 10px 1.3em;position:relative;cursor:pointer}:is(#ll,.lb) summary::before{content:'+';font-weight:900;display:inline-block;width:1.2em}#ll summary::before{position:absolute;left:0}:is(#ll,.lb) details[open]>summary::before,#ll [open]>summary::before{content:'−'}#ll .lk{display:block;font-weight:400;font-size:15px}.lbd{padding:0 0 16px;max-width:640px}.lf{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.lf input{flex:1 1 220px;min-width:0}.lf select{flex:1 1 200px;min-width:0;max-width:100%}
 </style>
 </head>
@@ -153,9 +155,10 @@ ul.src{padding-inline-start:20px;overflow-wrap:anywhere}
 <div class="pk" id="cpk" role="group" aria-label="食物類別"></div>
 <div id="cmpx" aria-live="polite"></div></div></section>
 
-<section class="band"><div class="in"><h2 data-en="World recipe library: 421 dishes">世界食譜庫：421 道菜</h2>
-<p style="max-width:70ch" data-en="Home and restaurant versions from 22 cuisine groups. After a photo is read, the dish is matched here to catch the oil and salt a photo cannot show. You can also type any of these names on the Log tab; add “restaurant” for the larger portion.">涵蓋 22 類菜系的家常和餐廳版本。相片分析後會與這裡對照，找出相片看不到的油和鹽。也可在「記錄」直接輸入菜名，加上「餐廳」會用較大的份量。</p>
+<section class="band"><div class="in"><h2 data-en="World recipe library: 468 dishes">世界食譜庫：468 道菜</h2>
+<p style="max-width:70ch" data-en="Home and restaurant versions from 23 cuisine groups. After a photo is read, the dish is matched here to catch the oil and salt a photo cannot show. You can also type any of these names on the Log tab; add “restaurant” for the larger portion.">涵蓋 23 類菜系的家常和餐廳版本。相片分析後會與這裡對照，找出相片看不到的油和鹽。也可在「記錄」直接輸入菜名，加上「餐廳」會用較大的份量。</p>
 <div class="lf"><input id="lq" type="search" aria-label="搜尋菜式 / Search dishes" autocomplete="off"><select id="lc" aria-label="菜系 / Cuisine"></select></div><p class="s" id="ln" role="status"></p><div id="ll"></div>
+<h3 style="margin-top:28px" data-en="Dishes that are easily confused">容易混淆的菜式</h3><p style="max-width:70ch" data-en="Similar names or looks can hide very different dishes, especially Thai, Singaporean and Malaysian ones. Open a group to see what to look for. Calories are for one restaurant portion.">名稱或外表相似，可以是很不同的菜式，泰國、新加坡和馬來西亞菜尤其常見。打開一組可看分辨方法。熱量以餐廳一份計。</p><div id="sims" style="margin-bottom:24px"></div>
 <details><summary data-en="How the library was made and checked">食譜庫如何製作和核對</summary><div id="lhow" class="m" style="max-width:70ch"></div></details></div></section>
 
 <section class="band sun"><div class="in"><h2 data-en="What 20 real meal photos taught this page">20 張真實餐點相片的測試</h2>
@@ -175,6 +178,7 @@ ul.src{padding-inline-start:20px;overflow-wrap:anywhere}
 <script src="recipes.js"></script>
 <script src="parser.js"></script>
 <script src="library.js"></script>
+<script src="similar.js"></script>
 <script src="meals.js"></script>
 <script src="compare.js"></script>
 <script src="config.js"></script>
