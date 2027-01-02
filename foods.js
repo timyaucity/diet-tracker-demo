@@ -18,7 +18,7 @@ swpot|番薯|Sweet potato|地瓜,蕃薯,甘薯,yam|G|115|1.6|.2|27|3|pc:150,bowl
 taro|芋頭|Taro|芋頭|G|125|2|.2|28|3|pc:200,bowl:160|.5bowl
 corn|玉米|Corn|粟米,玉蜀黍,sweetcorn,corn on the cob|G|96|3.4|1.5|19|2.4|pc:130,bowl:160|1pc
 pumpk|南瓜|Pumpkin|金瓜,butternut,squash|G|70|1.7|.2|15|2.5|bowl:200|.5bowl
-redb|紅豆|Red beans|綠豆,adzuki bean,red bean,mung bean,kidney bean,chickpea,鷹嘴豆|G|125|8|.4|23|7|bowl:180,tbsp:15|.25bowl
+redb|紅豆|Red beans|綠豆,adzuki bean,red bean,mung bean,kidney bean|G|125|8|.4|23|7|bowl:180,tbsp:15|.25bowl
 cereal|早餐穀片|Breakfast cereal|玉米片,穀片,粟米片,cereal,cornflake,granola|G|375|8|4|78|6|bowl:40|1bowl
 dumpl|水餃皮|Dumpling wrapper|餃子皮|G|250|7|1|52|1.5|pc:10|10pc
 fries|薯條|French fries|炸薯條,fries,chips|G|312|3.4|15|41|3.8|pc:110,plate:150|1pc
@@ -29,14 +29,14 @@ thigh|雞扒|Chicken thigh|雞上腿,雞排,雞腿排,chicken steak|P|232|25|14|
 breast|雞胸肉|Chicken breast|雞胸,雞柳|P|165|31|3.6|0|0|pc:120,slice:20|1pc
 wing|雞翼|Chicken wing|雞翅,雞中翼,雞翅膀|P|290|27|19.5|0|0|pc:34|2pc
 duck|鴨肉|Duck|燒鴨,烤鴨,鴨,鵝,燒鵝,roast duck,goose|P|320|19|27|0|0|pc:120,slice:20|80g
-beef|牛肉|Beef|牛扒,牛排,牛腩,牛腱,steak,beef steak|P|217|26|12|0|0|pc:170,slice:20|90g
+beef|牛肉|Beef|牛扒,牛排,牛腱,steak,beef steak|P|217|26|12|0|0|pc:170,slice:20|90g
 pork|豬肉（瘦）|Pork, lean|豬肉,瘦肉,豬扒,豬排,里肌,肉絲,肉片,pork,pork chop,meat,肉|P|210|27|10|0|0|pc:110,slice:20|90g
 belly|五花肉|Pork belly|三層肉,腩肉,扣肉,燒肉,ribs,排骨,spare rib|P|390|18|35|0|0|slice:25,pc:40|80g
 mince|豬絞肉|Minced pork|免治豬肉,絞肉,肉碎,肉餅,ground pork|P|290|24|21|0|0|tbsp:15|80g
 charsiu|叉燒|Char siu|蜜汁叉燒,bbq pork,barbecue pork|P|250|24|13|10|0|slice:18|85g
 lamb|羊肉|Lamb|羊扒,羊排,mutton|P|258|25|17|0|0|pc:90,slice:20|90g
 saus|香腸|Sausage|腸仔,臘腸,熱狗腸,hot dog|P|300|13|27|3|0|pc:45|1pc
-ham|火腿|Ham|午餐肉,luncheon meat|P|200|17|13|3|0|slice:28|2slice
+ham|火腿|Ham|煙火腿,gammon|P|200|17|13|3|0|slice:28|2slice
 fish|魚（白肉）|Fish, white|魚,魚柳,鱸魚,石斑,鯛魚,吳郭魚,鱈魚,蒸魚,cod,seabass,tilapia,fish,fish fillet|P|115|23|2.5|0|0|pc:120,slice:35|100g
 salmon|三文魚|Salmon|鮭魚,三文魚扒|P|206|22|12|0|0|pc:120,slice:20|100g
 sardine|沙甸魚|Sardines|沙丁魚,罐頭沙甸魚,canned sardine,sardine|P|208|24.6|11.5|0|0|pc:25,can:90|4pc
@@ -71,7 +71,7 @@ eggpl|茄子|Eggplant|矮瓜,aubergine|V|28|.9|.2|6.5|2.6|pc:200,bowl:180|.5bowl
 pepper|甜椒|Bell pepper|青椒,彩椒,燈籠椒,capsicum|V|28|1|.3|6.2|2|pc:120,bowl:150|.5bowl
 onion|洋蔥|Onion|洋蔥|V|42|1.1|.1|9.8|1.6|pc:150,bowl:160|.5pc
 mush|菇類|Mushrooms|冬菇,香菇,蘑菇,金菇,金針菇,杏鮑菇,木耳,mushroom|V|28|2.6|.4|5|2.6|bowl:150,pc:15|.5bowl
-bean|四季豆|Green beans|豆角,豆芽,芽菜,秋葵,荷蘭豆,green bean,bean sprout,okra|V|32|1.9|.3|7|3|bowl:150|.5bowl
+bean|四季豆|Green beans|豆角,秋葵,荷蘭豆,green bean,okra|V|32|1.9|.3|7|3|bowl:150|.5bowl
 salad|沙律菜|Salad leaves|沙律,沙拉,salad|V|18|1.4|.2|3.2|1.6|bowl:80,plate:120|1bowl
 kelp|海帶|Seaweed|紫菜,昆布,kelp,nori|V|20|1.2|.3|4|2.5|bowl:120|.5bowl
 apple|蘋果|Apple|apple|F|52|.3|.2|13.8|2.4|pc:150,slice:20|1pc
@@ -135,10 +135,50 @@ rcab|紅椰菜|Red cabbage|紫椰菜,紫甘藍,red cabbage|V|60|1.4|1.5|11|2.5|b
 mgreen|鹹酸菜|Pickled mustard greens|酸菜,梅菜,榨菜,雪菜,pickled vegetable,pickled mustard green|V|25|1.5|.3|4|2.5|bowl:150|.25bowl
 gherk|酸青瓜|Gherkins|gherkin,pickle,漬物,漬薑,pickled ginger|V|14|.5|.2|2.5|1|pc:8,slice:5|3pc
 olive|橄欖|Olives|黑橄欖,青橄欖,olive|O|130|.9|13|4|3.3|pc:4|6pc
+flour|麵粉|Flour|小麥粉,wheat flour|G|364|10|1|76|2.7|tbsp:8|2tbsp
+cream|忌廉|Cream|鮮奶油,淡忌廉,double cream,heavy cream|O|343|2|36|3.8|0|tbsp:15|2tbsp
+fsauce|魚露|Fish sauce|fish sauce|X|35|5.1|0|3.6|0|tbsp:18,tsp:6|1tbsp
+brisk|牛腩|Beef brisket|牛尾,牛仔骨,牛小排,brisket,oxtail,short rib|P|291|27|20|0|0|slice:25,pc:35|90g
+cmilk|椰奶|Coconut milk|椰漿,椰汁,coconut cream|O|197|2|21|2.8|0|bowl:240,tbsp:15|4tbsp
+cpaste|咖喱醬|Curry paste|咖喱膽,咖哩塊,curry roux|X|150|3|9|14|4|tbsp:18|1tbsp
+pastry|酥皮|Pastry|千層酥皮,批皮,pie crust,puff pastry|G|558|7.4|38|46|1.5|slice:60|60g
+chili|參巴辣椒醬|Sambal|叁巴,sambal|X|150|2|11|11|2|tbsp:18|1tbsp
+gochu|韓式辣醬|Gochujang|韓國辣椒醬,gochujang|X|190|4.5|1.5|41|4|tbsp:18|1tbsp
+lentil|扁豆|Lentils|小扁豆,紅扁豆,lentil|P|116|9|.4|20|7.9|bowl:200,tbsp:13|.5bowl
+chick|鷹嘴豆|Chickpeas|雞心豆,chickpea,garbanzo,hummus|P|164|8.9|2.6|27|7.6|bowl:165,tbsp:12|.5bowl
+lapch|臘腸|Chinese sausage|臘肉,潤腸,lap cheong|P|480|22|38|12|0|pc:40,slice:5|1pc
+tonk|炸肉排|Breaded fried cutlet|吉列豬排,吉列雞扒,breaded cutlet|P|300|19|19|13|.7|pc:130,slice:25|1pc
+miso|味噌|Miso|麵豉,大醬,miso paste,doenjang|X|198|13|6|25|5.4|tbsp:17|1tbsp
+kimchi|韓式泡菜|Kimchi|泡菜,kimchi|V|15|1.1|.5|2.4|1.6|bowl:150|.5bowl
+choriz|西班牙辣肉腸|Chorizo|辣肉腸,chorizo|P|341|19|28|2.6|0|slice:8,pc:60|5slice
+bbean|茄汁焗豆|Baked beans|焗豆,茄汁豆,baked bean|P|94|4.8|.4|21|4.1|bowl:220,tbsp:18,can:400|.5bowl
+skraut|德國酸椰菜|Sauerkraut|sauerkraut|V|19|.9|.1|4.3|2.9|bowl:140|.5bowl
+coconut|椰絲|Coconut, grated|椰肉,椰茸,desiccated coconut|O|660|6.9|65|24|16|tbsp:6|1tbsp
+ypud|約克郡布丁|Yorkshire pudding|popover|G|268|11|9.2|35|1.1|pc:30|1pc
+lunch|午餐肉|Luncheon meat|餐肉,spam,luncheon meat|P|315|13|27|4.6|0|slice:25|2slice
+crab|蟹肉|Crab|螃蟹,蟹,crab meat|P|83|18|.7|0|0|pc:130,tbsp:12|90g
+srice|糯米飯|Sticky rice|糯米,glutinous rice|G|150|3|.3|33|.8|bowl:200|1bowl
+paneer|印度芝士|Paneer|paneer|P|320|20|26|4|0|pc:15|6pc
+dosa|印度米漿餅|Dosa or idli, plain|plain dosa,plain idli|G|210|5.7|4|37|1.8|pc:80|1pc
+roastp|烤薯仔|Roast potatoes|薯角,薯餅,roasted potato,potato wedge,hash brown|G|131|2.4|4.9|20|2.1|pc:50|4pc
+pretz|鹼水包|Soft pretzel|soft pretzel|G|340|8.1|3.1|70|1.7|pc:90|1pc
+eel|鰻魚|Eel|河鰻,eel|P|236|24|15|0|0|slice:45|2slice
+rcake|年糕|Rice cakes|韓國年糕,rice cake|G|225|4|.6|50|1|pc:10,bowl:200|1bowl
+cmrice|椰香飯|Coconut rice|coconut rice|G|267|3.6|17|27|1.9|bowl:200|1bowl
+cmlk|煉奶|Condensed milk|條煉奶,condensed milk|X|321|7.9|8.7|54|0|tbsp:19|1tbsp
+naan|印度烤餅|Naan|烤餅,naan|G|291|9.6|5.7|50|2.2|pc:90|1pc
+milkp|奶粉|Milk powder|milk powder|D|362|36|.8|52|0|tbsp:8|3tbsp
+scone|英式鬆餅|Scone|司康,司康餅|G|382|6.7|18|48|1.2|pc:60|1pc
+pate|肝醬|Pâté|鵝肝,鵝肝醬,liver pate|P|319|14|28|1.5|0|tbsp:15|2tbsp
+crois|牛角包|Croissant|牛角酥,可頌|G|406|8.2|21|46|2.6|pc:60|1pc
+knuck|豬手|Pork knuckle|豬腳,豬蹄,豬肘,pork hock|P|270|24|19|0|0|pc:200|1pc
+ccheese|忌廉芝士|Cream cheese|奶油乳酪,cream cheese|O|350|6.2|34|5.5|0|tbsp:15|2tbsp
+sprout|芽菜|Bean sprouts|豆芽,大豆芽菜,銀芽,bean sprout,beansprout|V|21|2|.1|4.2|.8|bowl:120|.5bowl
+mbeef|免治牛肉|Minced beef|牛絞肉,牛肉碎,minced beef,ground beef,beef mince|P|253|27|15|0|0|tbsp:15|90g
 `.trim().split('\n').map(l=>{const a=l.split('|'),us={};a[10].split(',').forEach(x=>{const[u,g]=x.split(':');us[u]=+g});const d=a[11].match(/^([\d.]+)(\w+)$/);
 return{id:a[0],zh:a[1],en:a[2],al:a[3].split(','),grp:a[4],per:a.slice(5,10).map(Number),us,dq:+d[1],du:d[2]}});
 // Sodium, approximate mg per 100 g. Plain foods are counted without added salt, which is listed as its own item.
-const NA={};`wrice1 brice4 mrice3 quin7 congee5 oat5 noodle130 vermi20 pasta50 bread480 wbread450 bun300 potato6 swpot30 taro15 corn15 pumpk2 redb5 cereal500 dumpl350 fries210
+const NA={};`flour2 cream21 fsauce7851 brisk65 cmilk13 cpaste2500 pastry253 chili1300 gochu2700 lentil2 chick7 lapch1700 tonk350 miso3728 kimchi498 choriz983 bbean343 skraut661 coconut37 ypud284 lunch1411 crab395 srice5 paneer30 dosa309 roastp156 pretz783 eel65 rcake200 cmrice182 cmlk127 naan465 milkp535 scone446 pate697 crois384 knuck500 ccheese314 sprout10 mbeef80 wrice1 brice4 mrice3 quin7 congee5 oat5 noodle130 vermi20 pasta50 bread480 wbread450 bun300 potato6 swpot30 taro15 corn15 pumpk2 redb5 cereal500 dumpl350 fries210
 chleg90 chleg290 drum95 thigh90 breast75 wing85 duck300 beef60 pork60 belly60 mince75 charsiu800 lamb70 saus900 ham1100 fish90 salmon60 sardine400 macke90 anchov800 predf90 tuna250 fball650 shrimp200 squid300 clam300
 egg140 eggw165 tofu10 dtofu300 soy40 edam6 milk45 lmilk45 smilk45 yog50 cheese900 tomato5 ctom5 choy40 spin70 broc35 carrot60 radish35 cuc2 eggpl2 pepper4 onion4 mush5 bean3 salad20 kelp400
 apple1 banana1 orange1 guava2 kiwi3 grape2 berry1 mango1 papaya8 pine1 melon10 pear1 fruit2 oil0 butter600 lard0 coco0 mayo600 avo7 nuts5 seed15 pbut400 juice2 cola5 btea30 bubble20 coffee2 latte45 tea1 sugar1 cake300 cookie400 choc60 ice80 crisp500 beer4 wine5
